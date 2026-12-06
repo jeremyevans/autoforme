@@ -54,7 +54,7 @@ module AutoForme
         columns.each do |column|
           unless val = model.show_html_for(obj, column, type, request)
             val = model.column_value(type, request, obj, column)
-            val = val.to_s('F') if defined?(BigDecimal) && val.is_a?(BigDecimal)
+            val = val.to_s('F') if defined?(BigDecimal) && val.is_a?(BigDecimal) && val.exponent.abs < 20
             val = h(val)
           end
           html << "<td>#{val}</td>"

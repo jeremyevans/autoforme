@@ -1025,12 +1025,18 @@ describe AutoForme do
     visit("/Artist/browse")
   end
 
-  it "should display decimals in float format in tables" do
+  it "should display decimals in float format in tables if exponent is small" do
     click_link 'Artist'
     page.all('tr td:first-child').map{|s| s.text}.must_equal %w'1.01'
     click_link 'Search'
     click_button 'Search'
     page.all('tr td:first-child').map{|s| s.text}.must_equal %w'1.01'
+
+    visit("/Artist/edit/1")
+    fill_in 'Num', :with=>'10.01e20'
+    click_button 'Update'
+    visit("/Artist/browse")
+    page.all('tr td:first-child').map{|s| s.text}.must_equal [BigDecimal('10.01e20').to_s]
   end
 
   it "should treat invalid search fields as returning no results" do
