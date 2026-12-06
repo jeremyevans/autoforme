@@ -97,12 +97,12 @@ Superclass:
 <span class="line-num">63</span>   <span class="ruby-keyword">end</span>
 <span class="line-num">64</span> 
 <span class="line-num">65</span>   <span class="ruby-identifier">prefix</span> = <span class="ruby-constant">Regexp</span>.<span class="ruby-identifier">escape</span>(<span class="ruby-identifier">framework</span>.<span class="ruby-identifier">prefix</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">framework</span>.<span class="ruby-identifier">prefix</span>
-<span class="line-num">66</span>   <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">66</span>   <span class="ruby-comment"># simplecov:disable</span>
 <span class="line-num">67</span>   <span class="ruby-keyword">if</span> <span class="ruby-operator">::</span><span class="ruby-constant">Sinatra</span><span class="ruby-operator">::</span><span class="ruby-constant">VERSION</span> <span class="ruby-operator">&lt;</span> <span class="ruby-string">&#39;2&#39;</span>
 <span class="line-num">68</span>     <span class="ruby-identifier">prefix</span> = <span class="ruby-node">&quot;\\A#{prefix}&quot;</span>
 <span class="line-num">69</span>     <span class="ruby-identifier">suffix</span> = <span class="ruby-string">&quot;\\z&quot;</span>
 <span class="line-num">70</span>   <span class="ruby-keyword">end</span>
-<span class="line-num">71</span>   <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">71</span>   <span class="ruby-comment"># simplecov:enable</span>
 <span class="line-num">72</span>   <span class="ruby-identifier">regexp</span> = <span class="ruby-regexp">%r{#{prefix}/([\w:]+)/(\w+)(?:/([:\w-]+))?#{suffix}}</span>
 <span class="line-num">73</span>   <span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">get</span> <span class="ruby-identifier">regexp</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>
 <span class="line-num">74</span>   <span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">post</span> <span class="ruby-identifier">regexp</span>, <span class="ruby-operator">&amp;</span><span class="ruby-identifier">block</span>

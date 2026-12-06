@@ -88,9 +88,9 @@ Superclass:
 <span class="line-num">18</span>   <span class="ruby-identifier">remaining_path</span> = <span class="ruby-keyword">if</span> <span class="ruby-ivar">@request</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:remaining_path</span>)
 <span class="line-num">19</span>     <span class="ruby-ivar">@request</span>.<span class="ruby-identifier">remaining_path</span>
 <span class="line-num">20</span>   <span class="ruby-keyword">else</span>
-<span class="line-num">21</span>     <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">21</span>     <span class="ruby-comment"># simplecov:disable</span>
 <span class="line-num">22</span>     <span class="ruby-ivar">@env</span>[<span class="ruby-string">&#39;PATH_INFO&#39;</span>]
-<span class="line-num">23</span>     <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">23</span>     <span class="ruby-comment"># simplecov:enable</span>
 <span class="line-num">24</span>   <span class="ruby-keyword">end</span>
 <span class="line-num">25</span> 
 <span class="line-num">26</span>   <span class="ruby-identifier">path_id</span> = <span class="ruby-node">$1</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">remaining_path</span> <span class="ruby-operator">=~</span> <span class="ruby-regexp">%r{\A\/([:\w-]+)\z}</span>
@@ -120,16 +120,16 @@ Superclass:
 <span class="line-num">55</span>     <span class="ruby-comment"># Using route_csrf plugin</span>
 <span class="line-num">56</span>     <span class="ruby-identifier">token</span> = <span class="ruby-keyword">if</span> <span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">use_request_specific_csrf_tokens?</span>
 <span class="line-num">57</span>       <span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">csrf_token</span>(<span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">csrf_path</span>(<span class="ruby-identifier">action</span>))
-<span class="line-num">58</span>       <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">58</span>       <span class="ruby-comment"># simplecov:disable</span>
 <span class="line-num">59</span>     <span class="ruby-keyword">else</span>
 <span class="line-num">60</span>       <span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">csrf_token</span>
-<span class="line-num">61</span>       <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">61</span>       <span class="ruby-comment"># simplecov:enable</span>
 <span class="line-num">62</span>     <span class="ruby-keyword">end</span>
 <span class="line-num">63</span>     {<span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">csrf_field</span><span class="ruby-operator">=&gt;</span><span class="ruby-identifier">token</span>}
-<span class="line-num">64</span>     <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">64</span>     <span class="ruby-comment"># simplecov:disable</span>
 <span class="line-num">65</span>   <span class="ruby-keyword">elsif</span> <span class="ruby-keyword">defined?</span>(<span class="ruby-operator">::</span><span class="ruby-constant">Rack</span><span class="ruby-operator">::</span><span class="ruby-constant">Csrf</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-operator">!</span><span class="ruby-ivar">@controller</span>.<span class="ruby-identifier">opts</span>[<span class="ruby-value">:no_csrf</span>]
 <span class="line-num">66</span>     {<span class="ruby-operator">::</span><span class="ruby-constant">Rack</span><span class="ruby-operator">::</span><span class="ruby-constant">Csrf</span>.<span class="ruby-identifier">field</span><span class="ruby-operator">=&gt;</span><span class="ruby-operator">::</span><span class="ruby-constant">Rack</span><span class="ruby-operator">::</span><span class="ruby-constant">Csrf</span>.<span class="ruby-identifier">token</span>(<span class="ruby-ivar">@env</span>)}
-<span class="line-num">67</span>     <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">67</span>     <span class="ruby-comment"># simplecov:enable</span>
 <span class="line-num">68</span>   <span class="ruby-keyword">end</span>
 <span class="line-num">69</span> <span class="ruby-keyword">end</span></pre>
 </div>

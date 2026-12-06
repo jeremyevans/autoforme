@@ -691,9 +691,9 @@ Superclass:
 <span class="line-num">346</span>           <span class="ruby-keyword">rescue</span> <span class="ruby-constant">S</span><span class="ruby-operator">::</span><span class="ruby-constant">ConstraintViolation</span>
 <span class="line-num">347</span>             <span class="ruby-comment"># Old versions of sqlite3 and jdbc-sqlite3 can raise generic</span>
 <span class="line-num">348</span>             <span class="ruby-comment"># ConstraintViolation instead of UniqueConstraintViolation</span>
-<span class="line-num">349</span>             <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">349</span>             <span class="ruby-comment"># simplecov:disable</span>
 <span class="line-num">350</span>             <span class="ruby-identifier">raise</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">model</span>.<span class="ruby-identifier">db</span>.<span class="ruby-identifier">database_type</span> <span class="ruby-operator">==</span> <span class="ruby-value">:sqlite</span>
-<span class="line-num">351</span>             <span class="ruby-comment"># :nocov:</span>
+<span class="line-num">351</span>             <span class="ruby-comment"># simplecov:enable</span>
 <span class="line-num">352</span>           <span class="ruby-keyword">end</span>
 <span class="line-num">353</span>         <span class="ruby-keyword">end</span>
 <span class="line-num">354</span>       <span class="ruby-keyword">end</span>
