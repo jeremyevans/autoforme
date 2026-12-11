@@ -10,7 +10,7 @@ class AutoFormeDemo::App < Roda
 
   plugin :public
   plugin :common_logger
-  plugin :disallow_file_uploads
+  plugin :disallow_multipart_parsing
 
   plugin :flash
   plugin :autoforme
